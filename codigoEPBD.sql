@@ -37,6 +37,21 @@ CREATE TABLE hotel (
     endereco_hotel VARCHAR(50) NOT NULL
 );
 
+CREATE TABLE acomoda (
+  data_entrada DATE NOT NULL,
+  data_saida DATE,
+  num_assoc INTEGER NOT NULL
+      REFERENCES participante(num_assoc)
+      ON DELETE CASCADE
+      ON UPDATE CASCADE,
+  nome_hotel VARCHAR(50) NOT NULL
+      REFERENCES hotel(nome_hotel)
+      ON DELETE RESTRICT
+      ON UPDATE CASCADE,
+  PRIMARY KEY (data_entrada, num_assoc, nome_hotel),
+  CHECK (data_saida IS NULL OR data_saida >= data_entrada)
+);
+
 CREATE TABLE salao (
     id_sal INTEGER,
     nome_hotel VARCHAR(50)
