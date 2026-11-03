@@ -14,7 +14,8 @@ CREATE TABLE participante (
         ON DELETE RESTRICT
         ON UPDATE CASCADE,
     tipo CHAR NOT NULL CHECK (tipo IN ('J', 'A')),
-    nivel INTEGER CHECK (
+    nivel INTEGER,
+    CHECK (
         (tipo = 'J' AND nivel BETWEEN 1 AND 10) OR 
         (tipo = 'A' AND nivel IS NULL)
     )
