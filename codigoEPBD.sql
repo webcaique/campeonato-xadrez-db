@@ -10,9 +10,9 @@ CREATE TABLE participante (
     tel_contato VARCHAR(14) NOT NULL,
     endereco VARCHAR(50) NOT NULL,
     num_pais INTEGER NOT NULL
-		REFERENCES pais(num_pais)
-		ON DELETE RESTRICT
-		ON UPDATE CASCADE,
+        REFERENCES pais(num_pais)
+        ON DELETE RESTRICT
+        ON UPDATE CASCADE,
     tipo CHAR NOT NULL CHECK (tipo IN ('J', 'A')),
     nivel INTEGER CHECK (
         (tipo = 'J' AND nivel BETWEEN 1 AND 10) OR 
@@ -22,9 +22,9 @@ CREATE TABLE participante (
 
 CREATE TABLE campeonato (
     num_assoc INTEGER NOT NULL
-		REFERENCES participante(num_assoc)
-		ON DELETE CASCADE
-		ON UPDATE CASCADE,
+        REFERENCES participante(num_assoc)
+        ON DELETE CASCADE
+        ON UPDATE CASCADE,
     tipo_part CHAR NOT NULL CHECK (tipo_part IN ('J', 'A')),
     nome_camp VARCHAR(100) NOT NULL,
     PRIMARY KEY (nome_camp, num_assoc)
@@ -39,9 +39,9 @@ CREATE TABLE hotel (
 CREATE TABLE salao (
     id_sal INTEGER,
     nome_hotel VARCHAR(50)
-		REFERENCES hotel(nome_hotel)
-		ON DELETE CASCADE
-		ON UPDATE CASCADE,
+        REFERENCES hotel(nome_hotel)
+        ON DELETE CASCADE
+        ON UPDATE CASCADE,
     capacidade INTEGER NOT NULL,
     PRIMARY KEY (id_sal, nome_hotel)
 );
@@ -60,38 +60,38 @@ CREATE TABLE meios (
 CREATE TABLE jogo (
     cod_jogo INTEGER PRIMARY KEY,
     data_jogo DATE NOT NULL,
-    id_sal INTEGER,
-    nome_hotel VARCHAR(50),
+    id_sal INTEGER NOT NULL,
+    nome_hotel VARCHAR(50) NOT NULL,
     num_arbitro INTEGER NOT NULL
-		REFERENCES participante(num_assoc)
-		ON DELETE RESTRICT
-		ON UPDATE CASCADE,
+        REFERENCES participante(num_assoc)
+        ON DELETE RESTRICT
+        ON UPDATE CASCADE,
     entr_vend INTEGER NOT NULL,
     FOREIGN KEY (id_sal, nome_hotel)
         REFERENCES salao(id_sal, nome_hotel)
-        ON DELETE SET NULL
+        ON DELETE RESTRICT
         ON UPDATE CASCADE
 );
 
 CREATE TABLE joga (
     cor CHAR NOT NULL CHECK (cor IN ('B', 'P')),
-    num_assoc INTEGER
-		REFERENCES participante(num_assoc)
-		ON DELETE CASCADE
-		ON UPDATE CASCADE,
-    cod_jogo INTEGER
-		REFERENCES jogo(cod_jogo)
-		ON DELETE CASCADE
-		ON UPDATE CASCADE,
+    num_assoc INTEGER NOT NULL
+        REFERENCES participante(num_assoc)
+        ON DELETE CASCADE
+        ON UPDATE CASCADE,
+    cod_jogo INTEGER NOT NULL
+        REFERENCES jogo(cod_jogo)
+        ON DELETE CASCADE
+        ON UPDATE CASCADE,
     PRIMARY KEY (num_assoc, cod_jogo)
 );
 
 CREATE TABLE movimento (
     id_mov INTEGER,
     cod_jogo INTEGER
-		REFERENCES jogo(cod_jogo)
-		ON DELETE CASCADE
-		ON UPDATE CASCADE,
+        REFERENCES jogo(cod_jogo)
+        ON DELETE CASCADE
+        ON UPDATE CASCADE,
     jogada VARCHAR(5) NOT NULL,
     comentario VARCHAR(100) NOT NULL,
     PRIMARY KEY (id_mov, cod_jogo)
