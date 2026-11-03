@@ -74,7 +74,7 @@ CREATE TABLE jogo (
 );
 
 CREATE TABLE joga (
-    cor CHAR NOT NULL,
+    cor CHAR NOT NULL CHECK (cor IN ('B', 'P')),
     num_assoc INTEGER
 		REFERENCES participante(num_assoc)
 		ON DELETE CASCADE
