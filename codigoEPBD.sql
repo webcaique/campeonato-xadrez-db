@@ -6,6 +6,7 @@ CREATE TABLE pais (
 
 CREATE TABLE participante (
     num_assoc INTEGER PRIMARY KEY,
+    nome_assoc VARCHAR(100) NOT NULL,
     tel_contato VARCHAR(14) NOT NULL,
     endereco VARCHAR(50) NOT NULL,
     num_pais INTEGER NOT NULL
@@ -13,7 +14,10 @@ CREATE TABLE participante (
 		ON DELETE RESTRICT
 		ON UPDATE CASCADE,
     tipo CHAR NOT NULL CHECK (tipo IN ('J', 'A')),
-    nivel INTEGER NOT NULL
+    nivel INTEGER CHECK (
+        (tipo = 'J' AND nivel BETWEEN 1 AND 10) OR 
+        (tipo = 'A' AND nivel IS NULL)
+    )
 );
 
 CREATE TABLE campeonato (
