@@ -1,7 +1,7 @@
 CREATE TABLE pais (
     num_pais INTEGER PRIMARY KEY,
     nome_pais VARCHAR(50) NOT NULL,
-    num_clubes INTEGER NOT NULL
+    num_clubes INTEGER NOT NULL CHECK (num_clubes >= 0)
 );
 
 CREATE TABLE participante (
@@ -16,7 +16,7 @@ CREATE TABLE participante (
     tipo CHAR NOT NULL CHECK (tipo IN ('J', 'A')),
     nivel INTEGER,
     CHECK (
-        (tipo = 'J' AND nivel BETWEEN 1 AND 10) OR 
+        (tipo = 'J' AND nivel IS NOT NULL AND nivel BETWEEN 1 AND 10) OR 
         (tipo = 'A' AND nivel IS NULL)
     )
 );
@@ -58,7 +58,7 @@ CREATE TABLE salao (
         REFERENCES hotel(nome_hotel)
         ON DELETE CASCADE
         ON UPDATE CASCADE,
-    capacidade INTEGER NOT NULL,
+    capacidade INTEGER NOT NULL CHECK (capacidade > 0),
     PRIMARY KEY (id_sal, nome_hotel)
 );
 
@@ -82,7 +82,7 @@ CREATE TABLE jogo (
         REFERENCES participante(num_assoc)
         ON DELETE RESTRICT
         ON UPDATE CASCADE,
-    entr_vend INTEGER NOT NULL,
+    entr_vend INTEGER NOT NULL CHECK (entr_vend >= 0),
     FOREIGN KEY (id_sal, nome_hotel)
         REFERENCES salao(id_sal, nome_hotel)
         ON DELETE RESTRICT
@@ -109,7 +109,7 @@ CREATE TABLE movimento (
         REFERENCES jogo(cod_jogo)
         ON DELETE CASCADE
         ON UPDATE CASCADE,
-    jogada VARCHAR(5) NOT NULL,
-    comentario VARCHAR(100) NOT NULL,
+    jogada VARCHAR(10) NOT NULL,
+    comentario VARCHAR(100),
     PRIMARY KEY (id_mov, cod_jogo)
 );
