@@ -99,7 +99,8 @@ CREATE TABLE joga (
         REFERENCES jogo(cod_jogo)
         ON DELETE CASCADE
         ON UPDATE CASCADE,
-    PRIMARY KEY (num_assoc, cod_jogo)
+    PRIMARY KEY (num_assoc, cod_jogo),
+    UNIQUE (cod_jogo, cor)
 );
 
 CREATE TABLE movimento (
