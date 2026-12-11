@@ -44,9 +44,6 @@ DROP TRIGGER IF EXISTS trg_r4_capacidade_salao                   ON salao;
 DROP TRIGGER IF EXISTS trg_r5_jogo_tem_movimento_jogo            ON jogo;
 DROP TRIGGER IF EXISTS trg_r5_jogo_tem_movimento_mov             ON movimento;
 
--- R7
-ALTER TABLE jogo DROP CONSTRAINT IF EXISTS uq_r7_um_jogo_por_dia_salao;
-
 -- Extra A
 DROP TRIGGER IF EXISTS trg_extra_participante_acomodacao_part    ON participante;
 DROP TRIGGER IF EXISTS trg_extra_participante_acomodacao_acomoda ON acomoda;
@@ -383,10 +380,7 @@ FOR EACH ROW EXECUTE FUNCTION fn_r5_jogo_tem_movimento_mov();
 
 
 -- R7: só 1 jogo por dia em cada salão
-
-ALTER TABLE jogo
-    ADD CONSTRAINT uq_r7_um_jogo_por_dia_salao
-    UNIQUE (data_jogo, id_sal, nome_hotel);
+-- Não precisa de código aqui, a CONSTRAINT r7_um_jogo_por_dia_salao em jogo garante isso
 
 
 -- Extra A: todo participante tem pelo menos uma acomodação

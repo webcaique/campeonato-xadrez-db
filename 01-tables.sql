@@ -90,7 +90,9 @@ CREATE TABLE jogo (
         CHECK (entr_vend >= 0),
     FOREIGN KEY (id_sal, nome_hotel)
         REFERENCES salao(id_sal, nome_hotel)
-        ON DELETE RESTRICT
+        ON DELETE RESTRICT,
+    CONSTRAINT r7_um_jogo_por_dia_salao
+        UNIQUE (data_jogo, id_sal, nome_hotel)
 );
 
 CREATE TABLE joga (
