@@ -1,9 +1,5 @@
-/* =====================================================================
-   ARQUIVO 03 - CARGA DE DADOS (DML / INSERTS)
-   Projeto: Campeonato de Xadrez (EP03 - BD1)
-   Ordem de execução: 3º
-   Pré-requisito: 01_tabelas.sql e 02_triggers.sql
-   ===================================================================== */
+-- 03_inserts.sql
+-- rodar depois do 02_triggers.sql
 
 SET search_path TO campeonato_xadrez, public;
 

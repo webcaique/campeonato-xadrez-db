@@ -1,9 +1,6 @@
-/* =====================================================================
-   ARQUIVO 01 - CRIAÇÃO DAS TABELAS (DDL)
-   Projeto: Campeonato de Xadrez (EP03 - BD1)
-   Ordem de execução: 1º
-   Pré-requisito: Nenhum (reseta o schema inteiro do zero)
-   ===================================================================== */
+-- 01_tables.sql
+-- sem pre-requisitos
+
 
 DROP SCHEMA IF EXISTS campeonato_xadrez CASCADE;
 CREATE SCHEMA campeonato_xadrez;
