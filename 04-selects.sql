@@ -1,6 +1,8 @@
 -- 04_selects.sql
 -- rodar depois do 03-inserts.sql
 
+SET search_path TO campeonato_xadrez, public;
+
 -- consulta 1: hotel com mais jogos e quantos foram
 -- comparo com o MAX pra mostrar todos os hotéis se der empate
 WITH contagem_hotel AS (
